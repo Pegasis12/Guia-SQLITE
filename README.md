@@ -1,8 +1,6 @@
-# Guia SQLite
+# Estudo de SQLite
 
 Guia de estudo de SQLite, do primeiro `CREATE TABLE` à modelagem de um banco completo. Cada assunto tem uma explicação curta aqui e um arquivo `.sql` para rodar e testar.
-
-A ordem e a numeração seguem o curso [Banco de Dados SQLite](https://www.origamid.com/slide/banco-de-dados-sqlite/), da Origamid. Este guia não é o material oficial, que está no link.
 
 ## Conteúdo
 
@@ -335,5 +333,5 @@ O desafio é modelar o banco de uma plataforma de cursos com cinco tabelas: `use
 
 ## Referências
 
-- [Curso Banco de Dados SQLite, Origamid](https://www.origamid.com/slide/banco-de-dados-sqlite/)
+- [Curso Banco de Dados SQLite, Origamid](https://www.origamid.com/slide/banco-de-dados-sqlite/): a ordem e a numeração das aulas seguem este curso. Este guia não é o material oficial.
 - [Tipos de dados no SQLite](https://www.sqlite.org/datatype3.html)
