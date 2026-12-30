@@ -19,8 +19,11 @@ Minhas anotações e queries do curso [Banco de Dados SQLite](https://www.origam
 | 0303 | [Rowid](#rowid) | [0303-rowid.sql](queries/03-schema/0303-rowid.sql) |
 | 0304 | [Foreign Key](#foreign-key) | [0304-foreign-key.sql](queries/03-schema/0304-foreign-key.sql) |
 | 0305 | [Restrições](#restrições) | [0305-restricoes.sql](queries/03-schema/0305-restricoes.sql) |
+| 0306 | [Modelagem de dados](#modelagem-de-dados) | só anotações |
+| 0307 | [Normalização](#normalização) | só anotações |
+| 0308 | [Exercício: plataforma de cursos](#exercício-plataforma-de-cursos) | [0308-modelagem-exercicio.sql](queries/03-schema/0308-modelagem-exercicio.sql) |
 
-**Próximas:** modelagem de dados (0306), normalização, select avançado, performance, transactions, JSON e o projeto LMS.
+**Próximas:** select avançado (0401), performance, transactions, JSON e o projeto LMS.
 
 ## Como rodar
 
@@ -280,6 +283,56 @@ O que não pode repetir é o par, não cada coluna sozinha:
 | 1 | 1 | erro: o par já existe |
 
 Só com `UNIQUE ("curso_id")`, cada curso teria um único certificado no sistema inteiro.
+
+### Modelagem de dados
+
+O caminho entre a ideia do sistema e o `CREATE TABLE`:
+
+| Etapa | Pergunta que responde | No exercício da plataforma de cursos |
+|---|---|---|
+| Requisitos | o que o sistema precisa guardar? | quem concluiu cada aula |
+| Conceitual | quais entidades existem e como se ligam? | usuário conclui aula, aula pertence a curso |
+| Lógica | quais tipos, chaves e regras? | `course_id` é inteiro e aponta para `courses` |
+| Física | como fica no SQLite? | `CREATE TABLE ... STRICT` |
+
+**Cardinalidade** é quantos de um lado se ligam a quantos do outro:
+
+| Relação | Exemplo | Onde fica a chave estrangeira |
+|---|---|---|
+| um para muitos | um curso tem várias aulas | na tabela do lado "muitos" (`lessons`) |
+| muitos para muitos | vários usuários concluem várias aulas | em uma tabela no meio (`lessons_completed`) |
+
+### Normalização
+
+Organizar as tabelas para não repetir informação. Se um dado está em um lugar só, não tem como ficar diferente em outro.
+
+| Forma | Problema | Solução |
+|---|---|---|
+| 1FN | vários valores em uma célula, como `'[1,2,3]'` | uma linha por valor, em outra tabela |
+| 2FN | a coluna depende só de parte da chave composta | mover para a tabela dona daquela parte |
+| 3FN | a coluna depende de outra que não é chave | separar em uma tabela própria |
+
+- **2FN:** em `lessons_completed`, guardar o título do curso seria repetição, porque ele depende só do `course_id`.
+- **3FN:** em `lessons`, o `materia_slug` acompanha a `materia`, e não a aula. No modelo mais normalizado, existiria uma tabela de matérias.
+- **Tabela de referência:** para valores fixos que se repetem, como o status de um pedido, cria uma tabela só para eles e guarda o id.
+
+### Exercício: plataforma de cursos
+
+Cinco tabelas: `users`, `courses`, `lessons`, `lessons_completed` e `certificates`.
+
+| Regra | Como garanti |
+|---|---|
+| slug do curso é único | `UNIQUE` na coluna |
+| slug da aula é único dentro do curso | `UNIQUE ("course_id", "slug")` |
+| `free` é booleano | `CHECK ("free" IN (0,1))` |
+| a mesma aula não é concluída duas vezes | `PRIMARY KEY ("user_id", "course_id", "lesson_id")` |
+| um certificado por usuário em cada curso | `UNIQUE ("user_id", "course_id")` |
+| apagou o usuário, o progresso vai junto | `ON DELETE CASCADE` |
+
+Dois erros de sintaxe em que caí:
+
+- **Parêntese antes da hora:** o `ON DELETE CASCADE` faz parte da `FOREIGN KEY`. Um `)` antes dele fecha o `CREATE TABLE`.
+- **Vírgula sobrando:** o último item antes do `)` não leva vírgula.
 
 ---
 
