@@ -331,11 +331,6 @@ O desafio é modelar o banco de uma plataforma de cursos com cinco tabelas: `use
 | um certificado por usuário em cada curso | `UNIQUE ("user_id", "course_id")` |
 | apagou o usuário, o progresso vai junto | `ON DELETE CASCADE` |
 
-Erros de sintaxe comuns nesse exercício:
-
-- **Parêntese antes da hora:** o `ON DELETE CASCADE` faz parte da `FOREIGN KEY`. Um `)` antes dele fecha o `CREATE TABLE`.
-- **Vírgula sobrando:** o último item antes do `)` não leva vírgula.
-
 ---
 
 ## Referências
