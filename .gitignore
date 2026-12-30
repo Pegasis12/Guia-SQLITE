@@ -1,0 +1,5 @@
+# banco local: dá pra recriar rodando as queries
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
