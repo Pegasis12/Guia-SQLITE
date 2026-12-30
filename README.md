@@ -1,8 +1,10 @@
 # Guia SQLite
 
-Minhas anotações e queries do curso [Banco de Dados SQLite](https://www.origamid.com/slide/banco-de-dados-sqlite/), da Origamid. Os arquivos seguem o número das aulas. As explicações são minhas; o material oficial está no link.
+Guia de estudo de SQLite, do primeiro `CREATE TABLE` à modelagem de um banco completo. Cada assunto tem uma explicação curta aqui e um arquivo `.sql` para rodar e testar.
 
-## Progresso
+A ordem e a numeração seguem o curso [Banco de Dados SQLite](https://www.origamid.com/slide/banco-de-dados-sqlite/), da Origamid. Este guia não é o material oficial, que está no link.
+
+## Conteúdo
 
 | Aula | Assunto | Query |
 |---|---|---|
@@ -19,11 +21,11 @@ Minhas anotações e queries do curso [Banco de Dados SQLite](https://www.origam
 | 0303 | [Rowid](#rowid) | [0303-rowid.sql](queries/03-schema/0303-rowid.sql) |
 | 0304 | [Foreign Key](#foreign-key) | [0304-foreign-key.sql](queries/03-schema/0304-foreign-key.sql) |
 | 0305 | [Restrições](#restrições) | [0305-restricoes.sql](queries/03-schema/0305-restricoes.sql) |
-| 0306 | [Modelagem de dados](#modelagem-de-dados) | só anotações |
-| 0307 | [Normalização](#normalização) | só anotações |
+| 0306 | [Modelagem de dados](#modelagem-de-dados) | só teoria |
+| 0307 | [Normalização](#normalização) | só teoria |
 | 0308 | [Exercício: plataforma de cursos](#exercício-plataforma-de-cursos) | [0308-modelagem-exercicio.sql](queries/03-schema/0308-modelagem-exercicio.sql) |
 
-**Próximas:** select avançado (0401), performance, transactions, JSON e o projeto LMS.
+**Em breve:** select avançado (0401), performance, transactions, JSON e o projeto LMS.
 
 ## Como rodar
 
@@ -131,7 +133,7 @@ SELECT "nome" FROM "produtos" WHERE "preco" > 400;  -- Notebook e Smartphone
 SELECT * FROM "compras" WHERE "cliente_id" = 2;     -- compras do João
 ```
 
-Aqui ainda preciso saber de cabeça que o João é o id 2, e nada impede uma compra com um cliente que não existe. A segunda parte se resolve com [Foreign Key](#foreign-key).
+Nesse modelo ainda é preciso saber de cabeça que o João é o id 2, e nada impede uma compra com um cliente que não existe. A segunda parte se resolve com [Foreign Key](#foreign-key).
 
 ---
 
@@ -151,9 +153,9 @@ O SQLite guarda cada valor em um destes tipos:
 
 **Afinidade:** em uma tabela comum, o tipo da coluna é uma preferência, não uma obrigação. O SQLite tenta converter o valor e, se não conseguir, guarda do jeito que veio. Por isso ele aceita tipos de outros bancos, como `VARCHAR` e `DATETIME`.
 
-O que aconteceu no meu teste, conferido com `typeof()`:
+O que acontece ao inserir valores de tipos trocados, conferido com `typeof()`:
 
-| Coluna | Afinidade | Inseri | Guardou |
+| Coluna | Afinidade | Valor inserido | Valor guardado |
 |---|---|---|---|
 | `TINYINT` | INTEGER | `'0'` | `0` (integer) |
 | `VARCHAR(100)` | TEXT | `999` | `'999'` (text) |
@@ -161,7 +163,7 @@ O que aconteceu no meu teste, conferido com `typeof()`:
 | `DATETIME` | NUMERIC | `2049` | `2049` (integer) |
 | `DATETIME` | NUMERIC | `'26/12/2026'` | `'26/12/2026'` (text) |
 
-A mesma coluna `DATETIME` ficou com um número em uma linha e um texto na outra. Também não existe tipo de data: em texto, o melhor formato é `AAAA-MM-DD`, que ordena corretamente.
+A mesma coluna `DATETIME` fica com um número em uma linha e um texto na outra. Também não existe tipo de data: em texto, o melhor formato é `AAAA-MM-DD`, que ordena corretamente.
 
 ### Strict
 
@@ -196,7 +198,7 @@ CREATE TABLE "cursos3" (
 INSERT INTO "cursos3" ("nome", "preco") VALUES ('HTML', 200); -- id gerado sozinho
 ```
 
-O id gerado é o maior da tabela + 1. Se eu apagar a última linha, o id dela é usado de novo na próxima inserção.
+O id gerado é o maior da tabela + 1. Se a última linha for apagada, o id dela é usado de novo na próxima inserção.
 
 ### Rowid
 
@@ -318,9 +320,9 @@ Organizar as tabelas para não repetir informação. Se um dado está em um luga
 
 ### Exercício: plataforma de cursos
 
-Cinco tabelas: `users`, `courses`, `lessons`, `lessons_completed` e `certificates`.
+O desafio é modelar o banco de uma plataforma de cursos com cinco tabelas: `users`, `courses`, `lessons`, `lessons_completed` e `certificates`. Vale tentar criar as tabelas só com as regras abaixo antes de abrir a query.
 
-| Regra | Como garanti |
+| Regra | Como garantir |
 |---|---|
 | slug do curso é único | `UNIQUE` na coluna |
 | slug da aula é único dentro do curso | `UNIQUE ("course_id", "slug")` |
@@ -329,7 +331,7 @@ Cinco tabelas: `users`, `courses`, `lessons`, `lessons_completed` e `certificate
 | um certificado por usuário em cada curso | `UNIQUE ("user_id", "course_id")` |
 | apagou o usuário, o progresso vai junto | `ON DELETE CASCADE` |
 
-Dois erros de sintaxe em que caí:
+Erros de sintaxe comuns nesse exercício:
 
 - **Parêntese antes da hora:** o `ON DELETE CASCADE` faz parte da `FOREIGN KEY`. Um `)` antes dele fecha o `CREATE TABLE`.
 - **Vírgula sobrando:** o último item antes do `)` não leva vírgula.
