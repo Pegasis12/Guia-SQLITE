@@ -2,7 +2,7 @@
 DROP TABLE IF EXISTS "produtos2";
 
 -- sem STRICT, o SQLite aceita nomes de tipo de outros bancos (VARCHAR, DATETIME...)
--- e usa eles só pra decidir a afinidade da coluna
+-- e só os usa pra decidir a afinidade da coluna
 CREATE TABLE "produtos2" (
   "id" INT,
   "descontinuado" TINYINT,

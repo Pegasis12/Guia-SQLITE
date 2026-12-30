@@ -28,7 +28,7 @@ CREATE TABLE "aulas2" (
 INSERT INTO "cursos4" ("nome") VALUES ('HTML');
 INSERT INTO "aulas2" ("curso_id", "nome") VALUES (1, 'Fundamentos do HTML');
 
--- ERRO: o curso tem aula ligada nele
+-- ERRO: o curso tem aula ligada a ele
 -- FOREIGN KEY constraint failed
 -- DELETE FROM "cursos4" WHERE "id" = 1;
 

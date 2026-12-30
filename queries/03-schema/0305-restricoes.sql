@@ -23,7 +23,7 @@ INSERT INTO "usuarios2" ("nome", "email") VALUES ('Pablo', 'pablo@email.com');
 INSERT INTO "usuarios2" ("nome", "email", "tipo") VALUES ('Pablo ADM', 'pablo@admin.com', 'admin');
 INSERT INTO "usuarios2" ("nome", "email", "tipo", "vitalicio") VALUES ('Pablo Teste', 'pablo@teste.com', 'admin', 1);
 
--- ERRO (UNIQUE + NOCASE): Pablo@ e pablo@ são o mesmo email
+-- ERRO (UNIQUE + NOCASE): Pablo@ e pablo@ são o mesmo e-mail
 -- UNIQUE constraint failed: usuarios2.email
 -- INSERT INTO "usuarios2" ("nome", "email") VALUES ('Pablo', 'Pablo@email.com');
 
